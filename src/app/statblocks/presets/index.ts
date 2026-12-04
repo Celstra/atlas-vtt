@@ -8,6 +8,7 @@
  */
 
 import type { BuiltInTemplate } from '../model/templateTypes';
+import { BROKEN_EMPIRES_CREATURE } from './brokenEmpiresCreature';
 import { BX_CREATURE } from './bxCreature';
 import { CAIRN_CREATURE } from './cairn';
 import { D20_CREATURE } from './d20Creature';
@@ -27,6 +28,7 @@ export const BUILT_IN_TEMPLATES: readonly BuiltInTemplate[] = frozen([
   D20_CREATURE,
   BX_CREATURE,
   PERCENTILE_CREATURE,
+  BROKEN_EMPIRES_CREATURE,
   NARRATIVE_NPC,
   FIVE_E_2024_MONSTER,
   FIVE_E_2014_MONSTER,

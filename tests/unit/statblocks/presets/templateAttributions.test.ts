@@ -12,6 +12,7 @@ const README = readFileSync(join(ROOT, 'README.md'), 'utf8');
 /** Each preset file and the licences its SPDX header names. */
 const SPDX: Readonly<Record<string, string>> = {
   'attributions.ts': 'AGPL-3.0-only',
+  'brokenEmpiresCreature.ts': 'AGPL-3.0-only',
   'bxCreature.ts': 'AGPL-3.0-only',
   'cairn.ts': 'CC-BY-SA-4.0 OR GPL-3.0-only',
   'd20Creature.ts': 'AGPL-3.0-only',

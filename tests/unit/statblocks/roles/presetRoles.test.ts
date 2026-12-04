@@ -13,6 +13,7 @@ const EXPECTED: Record<string, Array<[id: string, name: string, templateId: stri
   Shadowdark: [['monster', 'Monster', 'builtin:bx-creature']],
   'Old-School Essentials': [['monster', 'Monster', 'builtin:bx-creature']],
   'Call of Cthulhu': [['creature', 'Creature', 'builtin:percentile-creature'], ['character', 'Character', 'builtin:percentile-creature']],
+  'The Broken Empires': [['creature', 'Creature', 'builtin:broken-empires-creature']],
   'Cyberpunk RED': [['npc', 'NPC', 'builtin:generic-npc']],
 };
 

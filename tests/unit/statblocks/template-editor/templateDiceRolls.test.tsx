@@ -58,6 +58,7 @@ describe('a template\'s dice rolls', () => {
       'builtin:cairn-creature': 'builtin:d20-roll-under',
       'builtin:draw-steel-monster': 'builtin:power-roll',
       'builtin:percentile-creature': 'builtin:percentile-check',
+      'builtin:broken-empires-creature': 'builtin:broken-empires',
     });
     expect(sets['builtin:generic-creature']).toBeUndefined();
   });

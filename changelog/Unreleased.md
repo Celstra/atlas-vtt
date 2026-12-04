@@ -1,5 +1,7 @@
 ## New
 
+- New built-in system: The Broken Empires, with its dice set, conditions, WP and Resolve trackers and a creature template
+
 **New Feature: Roll-under checks**
 - Dice sets can roll checks: a statblock number such as Stealth 65 is the target for the d100
 - Modifiers you add raise or lower the target

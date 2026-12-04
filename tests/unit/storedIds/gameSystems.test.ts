@@ -25,10 +25,28 @@ const PRESET_IDS = [
   'builtin:ose',
   'builtin:pathfinder2e',
   'builtin:shadowdark',
+  'builtin:tbe',
 ];
 
 /** A condition's id is made from its preset's key and its name, so renaming a condition renames its id. */
 const CONDITION_IDS: Record<string, string[]> = {
+  'builtin:tbe': [
+    'tbe-blinded',
+    'tbe-burning',
+    'tbe-dead',
+    'tbe-disarmed',
+    'tbe-dying',
+    'tbe-engaged',
+    'tbe-grappled',
+    'tbe-impaired',
+    'tbe-infected',
+    'tbe-paralyzed',
+    'tbe-poisoned',
+    'tbe-prone',
+    'tbe-restrained',
+    'tbe-shock',
+    'tbe-unconscious',
+  ],
   'builtin:cairn': [
     'cairn-critical-damage',
     'cairn-delirious',
@@ -164,6 +182,7 @@ const RESOURCE_KEYS: Record<string, string[]> = {
   'builtin:ose': ['hp'],
   'builtin:pathfinder2e': ['hp'],
   'builtin:shadowdark': ['hp'],
+  'builtin:tbe': ['wp', 'resolve'],
 };
 
 const WIDGET_IDS: Record<string, string[]> = {

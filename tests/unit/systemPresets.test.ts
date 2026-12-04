@@ -64,11 +64,19 @@ describe('built-in presets', () => {
     expect([save(1), save(20), save(10)]).toEqual(['high', 'low', null]);
   });
 
-  it('give every built-in system HP, Cairn STR from its stat row and Daggerheart Stress', () => {
+  it('give built-in systems their HP, WP, STR and Stress resources', () => {
     for (const preset of BUILT_IN_SYSTEM_PRESETS) {
       const hp = preset.rules.resources?.find((r) => r.key === 'hp');
       // In Cairn a character at 0 HP still stands; STR 0 is death
-      expect(hp?.defeatedWhenSpent, preset.name).toBe(preset.name !== 'Cairn');
+      if (preset.id === 'builtin:tbe') {
+        expect(hp).toBeUndefined();
+        expect(preset.rules.resources).toEqual([
+          { key: 'wp', name: 'WP', field: 'dt', direction: 'fills', color: '#dc2626', defeatedWhenSpent: true, visibleToPlayers: false },
+          { key: 'resolve', name: 'Resolve', field: 'resolve', direction: 'drains', color: '#a855f7', visibleToPlayers: false },
+        ]);
+      } else {
+        expect(hp?.defeatedWhenSpent, preset.name).toBe(preset.name !== 'Cairn');
+      }
       expect(preset.rules.defaultWidgets?.hpBar, preset.name).toBeUndefined();
     }
     const cairn = BUILT_IN_SYSTEM_PRESETS.find((p) => p.name === 'Cairn')!;
@@ -541,6 +549,7 @@ describe('conditions that change sight', () => {
       'shadowdark-invisible': 'invisible',
       'ose-blinded': 'blinded',
       'ose-invisible': 'invisible',
+      'tbe-blinded': 'blinded',
     });
   });
 
