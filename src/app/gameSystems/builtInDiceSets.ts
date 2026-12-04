@@ -22,6 +22,7 @@ export const D20_ROLL_UNDER_DICE_SET_ID = 'builtin:d20-roll-under';
 export const PERCENTILE_DICE_SET_ID = 'builtin:d100-roll-under';
 /** A d100 whose bare bonus is the target to roll under: Call of Cthulhu's skill rolls, with its bonus and penalty dice. */
 export const PERCENTILE_CHECK_DICE_SET_ID = 'builtin:percentile-check';
+export const BROKEN_EMPIRES_DICE_SET_ID = 'builtin:broken-empires';
 export const EXPLODING_D10_DICE_SET_ID = 'builtin:d10-exploding';
 export const POWER_ROLL_DICE_SET_ID = 'builtin:power-roll';
 
@@ -45,6 +46,24 @@ export const BUILT_IN_DICE_SETS: readonly DiceSet[] = [
       autoFail: 100,
       degree: { kind: 'bands', bands: [{ name: 'Hard', divisor: 2 }, { name: 'Extreme', divisor: 5 }] },
       fumble: { below: 50, from: 96 },
+    },
+  },
+  {
+    id: BROKEN_EMPIRES_DICE_SET_ID,
+    name: 'Broken Empires',
+    builtIn: true,
+    dice: [{ count: 1, sides: 100 }],
+    crit: 'roll-under',
+    check: {
+      kind: 'roll-under',
+      degree: { kind: 'roll-tens', least: 1, critLevels: 3, overflow: true },
+      autoPass: 5,
+      autoFail: 99,
+      lowTargetCrit: true,
+      doubles: true,
+      doubleZero: true,
+      fumbleOnlyOver: true,
+      exact: true,
     },
   },
   {

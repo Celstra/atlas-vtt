@@ -25,9 +25,10 @@ describe('initiative rules of a collection', () => {
     expect(collectionInitiativeRules({ systemPresetId: cairn.id, initiative: own }, BUILT_IN_SYSTEM_PRESETS)).toEqual(own);
   });
 
-  it('rolls a d10 in Cyberpunk RED and a d20 in every other built-in turn order', () => {
+  it('rolls a d10 in Cyberpunk RED and The Broken Empires, with Cairn and Old-School Essentials by sides', () => {
     const rolls = Object.fromEntries(BUILT_IN_SYSTEM_PRESETS.map((p) => [p.name, collectionInitiativeRules({ systemPresetId: p.id }, BUILT_IN_SYSTEM_PRESETS)]));
     expect(rolls['Cyberpunk RED']).toMatchObject({ mode: 'turn-order', roll: '1d10' });
+    expect(rolls['The Broken Empires']).toEqual({ mode: 'turn-order', roll: '1d10', firstSide: 'players' });
     expect(Object.entries(rolls).filter(([, rules]) => rules.mode === 'sides').map(([name]) => name)).toEqual(['Cairn', 'Old-School Essentials']);
   });
 

@@ -203,6 +203,7 @@ describe('the movement rules of the built-in systems', () => {
     // A statblock states 120' (40'): a third of the rate in an encounter, all of it at a run.
     { id: 'builtin:ose', none: 120, steps: [['Move', '40ft', GREEN], ['Run', '120ft', AMBER]], perTurn: true },
     { id: 'builtin:coc7e', none: 8, steps: [['Move', '8yd', GREEN], ['Sprint', '40yd', AMBER]], perTurn: true },
+    { id: 'builtin:tbe', none: 30, steps: [['Move', 'Close', GREEN], ['Run', 'Short', AMBER]], perTurn: true },
     // MOVE is each character's own stat; a MOVE of 6 moves 12 m and runs 24 m.
     { id: 'builtin:cyberpunkred', none: null, typical: 6, steps: [['Move', '12m', GREEN], ['Run', '24m', AMBER]], perTurn: true },
     { id: 'builtin:shadowdark', none: 30, steps: [['Move', 'Near', GREEN], ['Second move', 'Double Near', AMBER]], perTurn: true },

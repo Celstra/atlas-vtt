@@ -71,7 +71,8 @@ describe('the template gallery', () => {
     expect(screen.getByRole('dialog', { name: 'New template' })).toBeTruthy();
     expect(cards().map((radio) => radio.textContent)).toEqual(['5E (2024 rules)']);
     source('All built-ins');
-    expect(cards()).toHaveLength(12);
+    expect(cards()).toHaveLength(13);
+    expect(card('Broken Empires creature')).toBeTruthy();
     source('Simple');
     expect(cards().map((radio) => radio.textContent)).toEqual(['Creature', 'NPC', 'Hazard']);
   });
@@ -85,7 +86,10 @@ describe('the template gallery', () => {
   it('draws each card with the real renderer and gives a source line to licensed built-ins only', () => {
     open([], []);
     const grid = screen.getByRole('radiogroup', { name: 'All built-ins' });
-    expect(grid.querySelectorAll('.atlas-te-gallery-card__frame .atlas-sb-sheet')).toHaveLength(12);
+    expect(grid.querySelectorAll('.atlas-te-gallery-card__frame .atlas-sb-sheet')).toHaveLength(13);
+    const brokenEmpires = card('Broken Empires creature').closest('li')!;
+    expect(brokenEmpires.querySelector('.atlas-sb-sheet')?.textContent).toContain('Broken Empires creature');
+    expect(brokenEmpires.querySelector('.atlas-te-gallery-card__source')).toBeNull();
     const lines = [...grid.querySelectorAll('.atlas-te-gallery-card__source-text')].map((line) => line.textContent);
     expect(lines).toHaveLength(5);
     expect(lines).toContain('SRD 5.2.1 · CC BY 4.0');

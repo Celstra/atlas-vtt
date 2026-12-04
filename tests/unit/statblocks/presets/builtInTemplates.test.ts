@@ -23,6 +23,7 @@ const SHIPPED = [
   ['builtin:d20-creature', 'd20 creature'],
   ['builtin:bx-creature', 'B/X-style creature'],
   ['builtin:percentile-creature', 'Percentile creature'],
+  ['builtin:broken-empires-creature', 'Broken Empires creature'],
   ['builtin:narrative-npc', 'Narrative NPC'],
   ['builtin:5e-2024-monster', '5E (2024 rules)'],
   ['builtin:5e-2014-monster', '5E (2014 rules)'],
@@ -34,7 +35,7 @@ const SHIPPED = [
 const each = BUILT_IN_TEMPLATES.map((builtIn) => [builtIn.id, builtIn] as const);
 
 describe('the built-in templates', () => {
-  it('are the twelve of v1, under their fixed ids and names', () => {
+  it('keep their fixed ids and names', () => {
     expect(BUILT_IN_TEMPLATES.map((builtIn) => [builtIn.id, builtIn.name])).toEqual(SHIPPED);
   });
 
@@ -145,9 +146,13 @@ describe.each(each)('%s', (_id, builtIn) => {
     }
   });
 
-  it('gives a sample only for fields it defines, with a neutral name', () => {
+  it('gives a sample only for fields it defines, with an invented or neutral name', () => {
     for (const key of Object.keys(template.sample ?? {})) expect(keys.has(key), key).toBe(true);
-    expect(String(template.sample?.name)).toMatch(/^(Creature|Character|Hazard) name$/);
+    if (builtIn.id === 'builtin:broken-empires-creature') {
+      expect(template.sample?.name).toBe('Copperfen watcher');
+    } else {
+      expect(String(template.sample?.name)).toMatch(/^(Creature|Character|Hazard) name$/);
+    }
   });
 
   it('starts with the name and the portrait', () => {

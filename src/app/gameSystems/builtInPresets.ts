@@ -5,6 +5,7 @@
  */
 
 import type { SystemPreset } from '../types/systemPresetTypes';
+import { BROKEN_EMPIRES } from './presets/brokenEmpires';
 import { CAIRN } from './presets/cairn';
 import { CALL_OF_CTHULHU } from './presets/callOfCthulhu';
 import { CYBERPUNK_RED } from './presets/cyberpunkRed';
@@ -20,6 +21,7 @@ export const BUILT_IN_SYSTEM_PRESETS: readonly SystemPreset[] = [
   DND_5E,
   CAIRN,
   CALL_OF_CTHULHU,
+  BROKEN_EMPIRES,
   CYBERPUNK_RED,
   DRAW_STEEL,
   OLD_SCHOOL_ESSENTIALS,
